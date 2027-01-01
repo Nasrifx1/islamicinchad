@@ -1,0 +1,16 @@
+{
+  "name": "islamicinchad",
+  "version": "1.0.0",
+  "description": "Islamic Inchad - Discover and listen to nasheeds and Islamic songs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "echo \"No tests specified\""
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^1.0.12"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
