@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: islamic-inchad
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    disk:
+      name: inchad-data
+      mountPath: /app/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SAFA_DATA_DIR
+        value: /app/data
+      - key: SAFA_ADMIN_USERNAME
+        sync: false
+      - key: SAFA_ADMIN_PASSWORD
+        sync: false
+      - key: SAFA_PUBLIC_URL
+        sync: false
+      - key: SAFA_HTTPS
+        value: "1"

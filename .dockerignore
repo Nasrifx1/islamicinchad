@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!server.mjs
+!index.html
+!styles.css
+!app.js
+!library.html
+!library.js
+!library-player.css
+!pages.css
+!about.html
+!admin.html
+!admin.css
+!admin.js
+!deploy-seed
+!deploy-seed/**

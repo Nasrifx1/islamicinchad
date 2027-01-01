@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="About Islamic Inchad, a quiet place for nasheeds and Islamic songs.">
+  <title>About — Islamic Inchad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Islamic Inchad home"><span class="brand-mark">✳</span><span class="brand-name">Islamic <em>Inchad</em></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="/">Discover</a><a class="nav-link" href="/library">Library</a><a class="nav-link active" href="/about">About</a></nav>
+    <div class="top-actions"><a class="upload-button" href="/admin"><span aria-hidden="true">＋</span> Admin</a><button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button></div>
+  </header>
+  <main class="about-page">
+    <section class="about-hero"><div class="about-orbit" aria-hidden="true">۞</div><p class="eyebrow"><span class="eyebrow-line"></span> A listening space with intention</p><h1>Islamic <em>Inchad.</em></h1><p class="about-lead">A quiet place to discover nasheeds and Islamic songs, listen with care, and return to what matters.</p><a class="hero-cta" href="/library">Explore the library <span aria-hidden="true">↘</span></a></section>
+    <section class="about-values" aria-label="What you can do"><article><span>01</span><h2>Discover</h2><p>Find songs by title, artist, style, or mood.</p></article><article><span>02</span><h2>Listen</h2><p>Play, pause, and carry on at your own pace.</p></article><article><span>03</span><h2>Share</h2><p>The administrator adds new songs to the collection.</p></article></section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark">✳</span><span class="brand-name">Islamic <em>Inchad</em></span></a><span class="footer-line">Nasheeds for the heart.</span><span class="footer-copy">© <span id="year"></span> ISLAMIC INCHAD</span></footer>
+  <script>document.querySelector('#year').textContent=new Date().getFullYear();document.querySelector('#menuButton').addEventListener('click',event=>{const nav=document.querySelector('.main-nav');const open=nav.classList.toggle('open');event.currentTarget.setAttribute('aria-expanded',String(open));});</script>
+</body>
+</html>

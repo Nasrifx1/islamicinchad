@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="Discover and listen to nasheeds and Islamic songs on Islamic Inchad.">
+  <title>Islamic Inchad — Listen with intention</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Islamic Inchad home"><span class="brand-mark">✳</span><span class="brand-name">Islamic <em>Inchad</em></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link active" href="/">Discover</a><a class="nav-link" href="/library">Library</a><a class="nav-link" href="/about">About</a></nav>
+    <div class="top-actions"><button class="upload-button" id="openUpload"><span aria-hidden="true">＋</span> Upload a song</button><button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> Listen with intention</p><h1 id="heroTitle">Let your heart<br>find its <em>melody.</em></h1><p class="hero-subtitle">Nasheeds and Islamic songs for reflection and peace.</p><a class="hero-cta" href="/library">Explore the library <span aria-hidden="true">↘</span></a></div>
+      <div class="hero-art" aria-label="A peaceful view of a mosque at dusk"><div class="art-glow"></div><div class="art-image art-image-main"></div><div class="art-image art-image-small"></div><div class="art-stamp">سَكِينَة <span>•</span> SERENITY</div><div class="art-caption"><span class="caption-dot"></span> A moment of calm <span class="caption-rule"></span> 01 / 04</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> Shared collection</p><h2>Find your <em>sound.</em></h2></div><span class="track-count" id="trackCount">YOUR COLLECTION</span></div>
+      <div class="library-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search songs or artists…" autocomplete="off"><kbd>⌘ K</kbd></label><div class="filter-group" role="group" aria-label="Filter songs"><button class="filter-chip selected" data-filter="All">All</button><button class="filter-chip" data-filter="Nasheed">Nasheed</button><button class="filter-chip" data-filter="Vocal">Vocal</button><button class="filter-chip" data-filter="Instrumental">Instrumental</button></div><button class="sort-button" id="sortButton">Recently added <span>⌄</span></button></div>
+      <div class="song-table-wrap"><div class="song-table-head"><span>TRACK</span><span>MOOD</span><span>ADDED</span><span>DURATION</span><span></span></div><div id="songList" class="song-list"></div><div class="empty-state" id="emptyState"><div class="empty-icon">♫</div><h3>No songs yet</h3><p>New additions will appear here.</p><a class="text-button" href="/library">Browse the full library →</a></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark">✳</span><span class="brand-name">Islamic <em>Inchad</em></span></a><span class="footer-line">Nasheeds for the heart.</span><span class="footer-copy">© <span id="year"></span> ISLAMIC INCHAD</span></footer>
+
+  <div class="player" id="player" aria-label="Audio player"><button class="player-art" id="playerArt" aria-label="Play song">♫</button><div class="player-track"><b id="playerTitle">Choose a song to begin</b><span id="playerArtist">Islamic Inchad</span></div><div class="player-controls"><button class="skip-button" id="previousButton" aria-label="Previous song">|‹</button><button class="play-button" id="playButton" aria-label="Play">▶</button><button class="skip-button" id="nextButton" aria-label="Next song">›|</button></div><div class="progress-wrap"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0" aria-label="Song progress"><span id="duration">0:00</span></div><button class="volume-icon" id="volumeButton" aria-label="Mute">◖</button><audio id="audio"></audio></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

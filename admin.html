@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Manage the Islamic Inchad song library.">
+  <title>Islamic Inchad — Admin Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="studio-header">
+    <a class="studio-brand" href="/" aria-label="Islamic Inchad home"><span class="studio-symbol">✳</span><span>Islamic <i>Inchad</i></span></a>
+    <div class="header-center"><span class="live-indicator"></span> ISLAMIC INCHAD STUDIO</div>
+    <a class="return-link" href="/"><span aria-hidden="true">←</span> Back to website</a>
+  </header>
+
+  <main class="admin-main">
+    <section class="login-view" id="loginView" hidden>
+      <div class="login-art"><div class="login-art-orbit orbit-one"></div><div class="login-art-orbit orbit-two"></div><div class="login-art-pattern">۞</div><span class="login-art-star star-one">✳</span><span class="login-art-star star-two">✦</span><p class="login-art-kicker"><span class="art-kicker-dot"></span> ISLAMIC INCHAD · STUDIO</p><p class="login-art-quote">“Make room<br>for <em>meaning.</em>”</p><span class="login-art-caption">A thoughtful home for every song.</span><span class="art-bottom-mark">سَكِينَة <i>·</i> SERENITY</span></div>
+      <form class="login-card" id="loginForm">
+        <div class="login-mark">✳</div>
+        <p class="admin-eyebrow">ADMINISTRATOR ACCESS</p>
+        <h1>Welcome <em>back.</em></h1>
+        <p class="login-copy">Sign in to care for your shared listening library.</p>
+        <label class="admin-field">Username<input name="username" type="text" autocomplete="username" placeholder="Your admin username" required maxlength="80"></label>
+        <label class="admin-field">Password<input name="password" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button class="primary-button" type="submit"><span>Enter your studio</span><span aria-hidden="true">→</span></button>
+        <button class="forgot-link" id="forgotLink" type="button">Forgot password? <span>Recover by email ↗</span></button>
+        <p class="login-footnote"><span>⌑</span> Private administrator access</p>
+      </form>
+      <section class="login-card recovery-card" id="forgotView" hidden aria-labelledby="forgotTitle">
+        <button class="back-to-login" id="backToLogin" type="button">← Back to sign in</button>
+        <div class="login-mark recovery-mark">✉</div><p class="admin-eyebrow">ACCOUNT RECOVERY</p>
+        <h1 id="forgotTitle">A fresh <em>start.</em></h1>
+        <p class="login-copy">Enter your recovery email and we’ll send you a secure reset link.</p>
+        <form id="forgotForm"><label class="admin-field">Recovery email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label><p class="form-error" id="forgotError" role="alert"></p><p class="form-success" id="forgotSuccess" role="status"></p><button class="primary-button" type="submit"><span>Send reset link</span><span aria-hidden="true">→</span></button></form>
+      </section>
+      <section class="login-card recovery-card" id="resetView" hidden aria-labelledby="resetTitle">
+        <div class="login-mark recovery-mark">✳</div><p class="admin-eyebrow">CHOOSE A NEW PASSWORD</p>
+        <h1 id="resetTitle">Welcome <em>back.</em></h1>
+        <p class="login-copy">Create a new password with at least 12 characters.</p>
+        <form id="resetForm"><label class="admin-field">New password<input name="password" type="password" autocomplete="new-password" minlength="12" required></label><label class="admin-field">Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></label><p class="form-error" id="resetError" role="alert"></p><button class="primary-button" type="submit"><span>Update password</span><span aria-hidden="true">→</span></button></form>
+      </section>
+    </section>
+
+    <section class="dashboard-view" id="dashboardView" hidden>
+      <aside class="studio-sidebar">
+        <p class="sidebar-label">WORKSPACE</p>
+        <a class="sidebar-item current" href="#overview"><span>◫</span> Overview</a>
+        <a class="sidebar-item" href="#upload"><span>↑</span> Add a song</a>
+        <a class="sidebar-item" href="#libraryPanel"><span>♫</span> Song library</a>
+        <div class="sidebar-bottom"><div class="sidebar-avatar">I</div><div><b>Inchad admin</b><span>Library manager</span></div><button class="icon-button" id="logoutButton" aria-label="Sign out">↗</button></div>
+      </aside>
+
+      <div class="dashboard-content" id="overview">
+        <div class="dashboard-heading"><div><p class="admin-eyebrow" id="studioDate">YOUR STUDIO</p><h1>A space for <em>good things.</em></h1><p class="dashboard-subtitle">A calm little overview of everything you’ve shared.</p></div><div class="heading-actions"><span class="secure-pill"><span>●</span> Studio secure</span><a class="view-site-button" href="/">View website <span>↗</span></a></div></div>
+
+        <div class="welcome-strip"><div class="welcome-icon">✳</div><div><b>Your space is ready for a new song.</b><span>Every upload joins the collection visitors can listen to.</span></div><a href="#upload">Add a song <span>→</span></a></div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>IN YOUR LIBRARY</span><span class="stat-icon">♫</span></div><strong id="songTotal">0</strong><span class="stat-note">songs shared with listeners</span><div class="stat-decoration">♫</div></article>
+          <article class="stat-card"><div class="stat-top"><span>SPACE USED</span><span class="stat-icon">◉</span></div><strong id="storageTotal">0 <small>MB</small></strong><span class="stat-note">of audio in your collection</span><div class="storage-track"><span id="storageBar"></span></div></article>
+          <article class="stat-card latest-card"><div class="stat-top"><span>LATEST ADDITION</span><span class="stat-icon">◷</span></div><strong class="latest-title" id="latestTitle">Nothing yet</strong><span class="stat-note" id="latestArtist">Your first song is waiting.</span><div class="latest-sparkle">✳</div></article>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="panel upload-panel" id="upload">
+            <div class="panel-heading"><div><p class="admin-eyebrow">GROW THE COLLECTION</p><h2>Add a song</h2></div><span class="panel-step">01 <i>/</i> 02</span></div>
+            <form id="uploadForm">
+              <label class="dropzone" for="audioFile" id="dropzone"><span class="drop-icon">↑</span><b id="fileName">Choose an audio file</b><small>MP3, M4A, WAV, OGG · up to 50 MB</small><input id="audioFile" name="audio" type="file" accept="audio/*" required></label>
+              <div class="two-fields"><label class="admin-field">Song title<input name="title" type="text" placeholder="e.g. Light Upon Light" maxlength="90" required></label><label class="admin-field">Artist<input name="artist" type="text" placeholder="Artist or group" maxlength="70" required></label></div>
+              <div class="two-fields"><label class="admin-field">Style<select name="style"><option>Nasheed</option><option>Vocal</option><option>Instrumental</option></select></label><label class="admin-field">Mood<select name="mood"><option>Peaceful</option><option>Uplifting</option><option>Reflective</option><option>Devotional</option></select></label></div>
+              <button class="primary-button upload-submit" id="uploadSubmit" type="submit"><span>Add to the collection</span><span aria-hidden="true">→</span></button>
+              <p class="upload-note"><span>✧</span> Your song will be available to everyone on the website.</p>
+            </form>
+          </section>
+
+          <section class="panel library-panel" id="libraryPanel">
+            <div class="panel-heading library-heading"><div><p class="admin-eyebrow">CURATED BY YOU</p><h2>Song library</h2></div><span class="library-total" id="libraryCount">0 TRACKS</span></div>
+            <label class="admin-search"><span>⌕</span><input id="librarySearch" type="search" placeholder="Find a song or artist…" autocomplete="off"></label>
+            <div class="admin-song-list" id="adminSongList"></div>
+            <div class="admin-empty" id="adminEmpty"><span>♫</span><b>Your library is a blank canvas.</b><small>Upload your first song to begin.</small></div>
+            <div class="panel-footer"><span>Audio is stored securely on your server.</span><span>50 MB MAX / TRACK</span></div>
+          </section>
+        </div>
+        <section class="panel recovery-settings" id="recoverySettings"><div><p class="admin-eyebrow">ACCOUNT SECURITY</p><h2>Recovery email</h2><p class="recovery-settings-copy">A private address for password reset links.</p></div><form id="recoveryEmailForm"><label class="admin-field">Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label><button class="secondary-button" type="submit">Save email <span>→</span></button><p class="recovery-config-note" id="recoveryConfigNote" role="status"></p></form></section>
+        <footer class="dashboard-footer"><span>ISLAMIC INCHAD <i>✳</i></span><span>Nasheeds for the heart.</span><a href="/">Return to listening ↗</a></footer>
+      </div>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

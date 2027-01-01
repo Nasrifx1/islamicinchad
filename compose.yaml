@@ -1,0 +1,16 @@
+services:
+  islamic-inchad:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SAFA_ADMIN_USERNAME: ${SAFA_ADMIN_USERNAME:-}
+      SAFA_ADMIN_PASSWORD: ${SAFA_ADMIN_PASSWORD:-}
+      SAFA_PUBLIC_URL: ${SAFA_PUBLIC_URL:-}
+      SAFA_SMTP_USER: ${SAFA_SMTP_USER:-}
+      SAFA_SMTP_APP_PASSWORD: ${SAFA_SMTP_APP_PASSWORD:-}
+    volumes:
+      - inchad-data:/app/data
+    restart: unless-stopped
+volumes:
+  inchad-data:
